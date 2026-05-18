@@ -8,45 +8,86 @@ interface Props {
 export default function Experience({ experiences }: Props) {
   return (
     <section id="experience" className="section">
-      <div className="max-w-3xl mx-auto px-6">
-        <p className="section-title">Experience</p>
+      <div style={{ maxWidth: "720px", margin: "0 auto", padding: "0 32px" }}>
 
-        <div className="space-y-16">
+        <p className="section-label">경력</p>
+        <h2 className="section-heading">총 3년 9개월의<br />개발 경험</h2>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "64px" }}>
           {experiences.map((exp, idx) => (
             <div key={idx}>
-              {/* 회사 헤더 */}
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                <h3
-                  className="font-bold"
-                  style={{ fontSize: "18px", color: "var(--blue)" }}
-                >
-                  {exp.company}
-                </h3>
-                <span style={{ fontSize: "13.5px", color: "var(--sub)" }}>
-                  {exp.role}
-                </span>
-              </div>
 
-              <p
-                className="mb-3"
-                style={{ fontSize: "13px", color: "var(--muted)" }}
-              >
-                {exp.start} – {exp.end}
-              </p>
-
-              <p
-                className="mb-6"
+              {/* 회사 헤더 카드 */}
+              <div
+                className="card"
                 style={{
-                  fontSize: "14px",
-                  color: "var(--sub)",
-                  maxWidth: "600px",
+                  padding: "28px 32px",
+                  marginBottom: "20px",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  gap: "16px",
                 }}
               >
-                {exp.description}
-              </p>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
+                    <h3
+                      style={{
+                        fontSize: "20px",
+                        fontWeight: 800,
+                        color: "var(--text-1)",
+                        letterSpacing: "-0.02em",
+                      }}
+                    >
+                      {exp.company}
+                    </h3>
+                    <span
+                      style={{
+                        fontSize: "13px",
+                        fontWeight: 500,
+                        color: "var(--text-3)",
+                      }}
+                    >
+                      {exp.role}
+                    </span>
+                  </div>
+                  <p
+                    style={{
+                      fontSize: "14px",
+                      color: "var(--text-2)",
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {exp.description}
+                  </p>
+                </div>
 
-              {/* 업무 항목 아코디언 */}
-              <div className="space-y-3">
+                {/* 기간 배지 */}
+                <div
+                  style={{
+                    flexShrink: 0,
+                    textAlign: "right",
+                  }}
+                >
+                  <span
+                    style={{
+                      display: "inline-block",
+                      padding: "6px 14px",
+                      background: "var(--blue-bg)",
+                      borderRadius: "8px",
+                      fontSize: "12.5px",
+                      fontWeight: 600,
+                      color: "var(--blue)",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {exp.start} – {exp.end}
+                  </span>
+                </div>
+              </div>
+
+              {/* 업무 아코디언 */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {exp.items.map((item, i) => (
                   <WorkItem
                     key={i}
@@ -56,15 +97,10 @@ export default function Experience({ experiences }: Props) {
                 ))}
               </div>
 
-              {idx < experiences.length - 1 && (
-                <div
-                  className="mt-16"
-                  style={{ borderTop: "1px solid var(--border)" }}
-                />
-              )}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

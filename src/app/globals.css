@@ -1,93 +1,134 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
 @import "tailwindcss";
 
+/* ── Toss Design Tokens ── */
 :root {
-  --blue: #3c78d8;
-  --blue-light: #eef3fc;
-  --blue-dim: #2d5eb0;
-  --text: #1c1c2e;
-  --sub: #52525b;
-  --muted: #a1a1aa;
-  --border: #e4e4e7;
-  --surface: #f9fafb;
-  --white: #ffffff;
+  /* Brand */
+  --blue:        #3182F6;
+  --blue-hover:  #1B64DA;
+  --blue-bg:     #EBF3FE;
+
+  /* Text */
+  --text-1: #191F28;
+  --text-2: #6B7684;
+  --text-3: #B0B8C1;
+
+  /* Background */
+  --bg-1: #FFFFFF;
+  --bg-2: #F2F4F6;
+
+  /* Border */
+  --border: #E5E8EB;
+
+  /* Semantic */
+  --green:  #00B880;
+  --red:    #F04452;
+  --orange: #FF8C00;
+
+  /* Shadow */
+  --shadow-card:  0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-weight: 300;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--text);
-  background: var(--white);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-1);
+  background: var(--bg-1);
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
+/* ── 섹션 ── */
 .section {
-  padding: 72px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 96px 0;
 }
 
-.section:last-of-type {
-  border-bottom: none;
+.section-alt {
+  background: var(--bg-2);
 }
 
-.section-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
+/* ── 카드 ── */
+.card {
+  background: var(--bg-1);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ── 섹션 제목 ── */
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
   color: var(--blue);
-  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
 }
 
+.section-heading {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ── 뱃지 ── */
 .badge {
   display: inline-block;
-  font-size: 12.5px;
-  font-weight: 400;
-  padding: 4px 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  background: var(--bg-2);
+  border-radius: 8px;
+  color: var(--text-2);
   line-height: 1.4;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .badge:hover {
-  background: var(--blue-light);
-  border-color: var(--blue);
+  background: var(--blue-bg);
   color: var(--blue);
 }
 
+/* ── 링크 ── */
 a {
   color: var(--blue);
   text-decoration: none;
   transition: color 0.15s;
 }
+a:hover { color: var(--blue-hover); }
 
-a:hover {
-  color: var(--blue-dim);
-}
-
+/* ── 스크롤바 ── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
+/* ── 인쇄 ── */
 @media print {
   .no-print { display: none !important; }
   body { font-size: 13px; }
-  .section { padding: 36px 0; }
+  .section { padding: 40px 0; }
+  .card { box-shadow: none; border: 1px solid var(--border); }
 }

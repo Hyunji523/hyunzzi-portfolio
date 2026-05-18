@@ -13,77 +13,144 @@ export default function WorkItem({ item, defaultOpen = false }: Props) {
 
   return (
     <div
-      className="rounded-lg overflow-hidden"
-      style={{ border: "1px solid var(--border)" }}
+      style={{
+        background: "var(--bg-1)",
+        borderRadius: "12px",
+        border: "1px solid var(--border)",
+        overflow: "hidden",
+        transition: "box-shadow 0.2s",
+      }}
     >
-      {/* 헤더 */}
+      {/* 헤더 버튼 */}
       <button
         onClick={() => setOpen(!open)}
-        className="w-full text-left flex items-start justify-between gap-4 p-5 cursor-pointer transition-colors"
         style={{
-          background: open ? "var(--blue-light)" : "var(--surface)",
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "16px",
+          padding: "20px 24px",
+          background: "transparent",
+          border: "none",
+          cursor: "pointer",
+          textAlign: "left",
         }}
       >
-        <div className="flex-1">
+        <div style={{ flex: 1 }}>
           <p
-            className="font-semibold leading-snug"
-            style={{ fontSize: "14.5px", color: "var(--text)" }}
+            style={{
+              fontSize: "15px",
+              fontWeight: 700,
+              color: "var(--text-1)",
+              lineHeight: 1.4,
+              letterSpacing: "-0.01em",
+            }}
           >
             {item.title}
           </p>
           {!open && (
             <p
-              className="mt-1 line-clamp-1"
-              style={{ fontSize: "13px", color: "var(--muted)" }}
+              style={{
+                fontSize: "13px",
+                color: "var(--text-3)",
+                marginTop: "4px",
+                overflow: "hidden",
+                display: "-webkit-box",
+                WebkitLineClamp: 1,
+                WebkitBoxOrient: "vertical",
+              }}
             >
               {item.summary}
             </p>
           )}
         </div>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          className="flex-shrink-0 mt-1 transition-transform duration-200"
+
+        {/* 토글 아이콘 */}
+        <div
           style={{
-            color: "var(--muted)",
-            transform: open ? "rotate(180deg)" : "none",
+            width: "28px",
+            height: "28px",
+            borderRadius: "50%",
+            background: open ? "var(--blue-bg)" : "var(--bg-2)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+            transition: "background 0.15s",
           }}
         >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={open ? "var(--blue)" : "var(--text-3)"}
+            strokeWidth="2.5"
+            style={{
+              transition: "transform 0.2s",
+              transform: open ? "rotate(180deg)" : "none",
+            }}
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
       </button>
 
       {/* 본문 */}
       {open && (
         <div
-          className="p-5 pt-0"
-          style={{ background: "var(--blue-light)", borderTop: "1px solid #c3d8f7" }}
+          style={{
+            borderTop: "1px solid var(--border)",
+            padding: "24px",
+            background: "var(--bg-1)",
+          }}
         >
+          {/* 요약 */}
           <p
-            className="pt-4 pb-4"
-            style={{ fontSize: "14px", color: "var(--sub)" }}
+            style={{
+              fontSize: "14px",
+              color: "var(--text-2)",
+              lineHeight: 1.8,
+              marginBottom: "24px",
+              paddingBottom: "20px",
+              borderBottom: "1px solid var(--border)",
+            }}
           >
             {item.summary}
           </p>
 
-          <div className="space-y-5">
+          {/* 세부 항목 */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {item.subItems.map((sub, i) => (
               <div key={i}>
                 <p
-                  className="font-semibold mb-2"
-                  style={{ fontSize: "13.5px", color: "var(--text)" }}
+                  style={{
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    color: "var(--blue)",
+                    marginBottom: "10px",
+                    letterSpacing: "-0.01em",
+                  }}
                 >
                   {sub.title}
                 </p>
-                <ul className="space-y-1.5" style={{ paddingLeft: "1.2em" }}>
+                <ul
+                  style={{
+                    paddingLeft: "1.2em",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                  }}
+                >
                   {sub.bullets.map((b, j) => (
                     <li
                       key={j}
-                      style={{ fontSize: "13.5px", color: "var(--sub)" }}
+                      style={{
+                        fontSize: "14px",
+                        color: "var(--text-2)",
+                        lineHeight: 1.7,
+                      }}
                     >
                       {b}
                     </li>
