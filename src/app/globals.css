@@ -125,6 +125,14 @@ a:hover { color: var(--blue-hover); }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
+/* ── 반응형 ── */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .section { padding: 64px 0; }
+  .section-heading { font-size: 26px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
 /* ── 인쇄 ── */
 @media print {
   .no-print { display: none !important; }

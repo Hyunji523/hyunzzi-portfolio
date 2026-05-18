@@ -4,12 +4,18 @@ export interface Contact {
   notion: string;
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
 export interface Profile {
   name: string;
   role: string;
   tagline: string;
   intro: string[];
   strengths: string[];
+  stats: Stat[];
   contact: Contact;
 }
 
@@ -25,6 +31,7 @@ export interface SubItem {
 export interface WorkItem {
   title: string;
   summary: string;
+  tags: string[];
   subItems: SubItem[];
 }
 
